@@ -1,0 +1,35 @@
+fullnameOverride: ""
+
+config:
+  appVersion: "0.1.0"
+
+postgresql:
+  image:
+    repository: postgres
+    tag: "16.4-alpine"
+    pullPolicy: IfNotPresent
+  auth:
+    database: pagely
+    username: pagely
+    password: pagely-password
+    existingSecret: ""
+    databases: [auth, books]
+  service:
+    port: 5432
+  persistence:
+    enabled: true
+    size: 1Gi
+    storageClass: ""
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+auth: {}
+
+books: {}
+
+frontend: {}
