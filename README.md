@@ -29,7 +29,7 @@ Helm commands:
     `grep 'replicas:' rendered.yaml`
 
 - Install:
-    `helm upgrade --install ticketing helm/ticketing \
+    `helm upgrade --install pagely helm/pagely \
         --namespace pagely \
         --create-namespace \
         --wait \
