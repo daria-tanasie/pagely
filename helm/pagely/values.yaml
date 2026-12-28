@@ -33,3 +33,18 @@ auth: {}
 books: {}
 
 frontend: {}
+
+observability:
+  serviceMonitor:
+    enabled: false
+    interval: 15s
+    scrapeTimeout: 10s
+    additionalLabels:
+      release: monitoring
+  prometheusRule:
+    enabled: false
+    additionalLabels:
+      release: monitoring
+    errorRateTreshold: 0.01
+    p95LatencySeconds: 0.5
+    for: 1m
