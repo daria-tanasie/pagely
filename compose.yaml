@@ -16,7 +16,7 @@ services:
 
   books:
     build: ./books-service
-    image: pagely/books-service:0.1.0
+    image: pagely/books-service:0.2.0
     environment:
       DB_HOST: db
     ports:
