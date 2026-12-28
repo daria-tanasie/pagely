@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "pagely.booksName" . }}
+  labels:
+    {{- include "pagely.commonLabels" . | nindent 4 }}
+    {{- include "pagely.booksSelectorLabels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "pagely.booksSelectorLabels" . | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.books.service.port }}
+      targetPort: http
