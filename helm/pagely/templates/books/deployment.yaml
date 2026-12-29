@@ -36,6 +36,11 @@ spec:
                 secretKeyRef:
                   name: {{ include "pagely.dbSecretName" . }}
                   key: DB_PASSWORD
+            - name: FAULT_ERROR_RATE
+              value: {{ .Values.books.fault.errorRate | quote }}
+            - name: FAULT_LATENCY_MS
+              value: {{ .Values.books.fault.latencyMs | quote }}
+            
           startupProbe:
             httpGet: { path: /actuator/health/liveness, port: http }
             periodSeconds: 5

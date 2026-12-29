@@ -1,0 +1,4 @@
+books:
+  fault:
+    errorRate: 0.3
+    latencyMs: 800

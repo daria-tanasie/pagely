@@ -38,7 +38,7 @@ books:
   replicaCount: 2
   image:
     repository: pagely/books-service
-    tag: "0.2.0"
+    tag: "0.4.0"
     pullPolicy: IfNotPresent
   service:
     port: 8080
@@ -49,5 +49,8 @@ books:
     limits:
       cpu: "1"
       memory: 768Mi
+  fault:
+    errorRate: 0
+    latencyMs: 0
 
 frontend: {}
