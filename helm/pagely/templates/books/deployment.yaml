@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "pagely.booksName" . }}
+  labels:
+    {{- include "pagely.commonLabels" . | nindent 4 }}
+    {{- include "pagely.booksSelectorLabels" . | nindent 4 }}
+spec:
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      {{- include "pagely.booksSelectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "pagely.booksSelectorLabels" . | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: books
+          image: "{{ .Values.books.image.repository }}:{{ .Values.books.image.tag }}"
+          imagePullPolicy: {{ .Values.books.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: {{ include "pagely.configName" . }}
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "pagely.dbSecretName" . }}
+                  key: DB_PASSWORD
+            - name: FAULT_ERROR_RATE
+              value: {{ .Values.books.fault.errorRate | quote }}
+            - name: FAULT_LATENCY_MS
+              value: {{ .Values.books.fault.latencyMs | quote }}
+            
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: http }
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+          resources:
+            {{- toYaml .Values.books.resources | nindent 12 }}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false

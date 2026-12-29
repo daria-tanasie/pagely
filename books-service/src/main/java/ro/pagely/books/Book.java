@@ -3,7 +3,7 @@ package ro.pagely.books;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import java.time.Instant;
-import java.util.UUID;
+import java.util.*;
 
 @Entity
 public class Book {
@@ -24,4 +24,10 @@ public class Book {
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     public Instant createdAt = Instant.now();
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "book_author",
+            joinColumns = @JoinColumn(name = "book_id"),
+            inverseJoinColumns = @JoinColumn(name = "author_id"))
+    public Set<Author> authors = new HashSet<>();
 }
