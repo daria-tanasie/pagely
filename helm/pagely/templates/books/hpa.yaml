@@ -1,0 +1,20 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "pagely.booksName" . }}
+  labels:
+    {{- include "pagely.commonLabels" . | nindent 4 }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "pagely.booksName" . }}
+  minReplicas: {{ .Values.books.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.books.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.books.autoscaling.cpu }}

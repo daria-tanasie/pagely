@@ -6,7 +6,6 @@ metadata:
     {{- include "pagely.commonLabels" . | nindent 4 }}
     {{- include "pagely.booksSelectorLabels" . | nindent 4 }}
 spec:
-  replicas: {{ .Values.books.replicaCount }}
   strategy:
     type: RollingUpdate
   selector:

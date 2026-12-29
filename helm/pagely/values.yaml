@@ -31,6 +31,10 @@ postgresql:
 auth: {}
 
 books:
+  autoscaling:
+    minReplicas: 2
+    maxReplicas: 5
+    cpu: 70
   replicaCount: 2
   image:
     repository: pagely/books-service
